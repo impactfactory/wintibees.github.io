@@ -55,7 +55,7 @@ footer a{color:var(--creme)}
 #count{color:var(--grau);font-weight:600;margin:0 0 16px}
 
 /* Karten */
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:72px;padding:40px clamp(32px,5vw,56px)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:52px 48px;padding:24px clamp(16px,2.5vw,28px)}
 .card{--schief:translate(var(--x,0),var(--y,0)) rotate(var(--dreh,0deg));transform:var(--schief);position:relative;display:flex;flex-direction:column;background:var(--karte);border-radius:var(--r);overflow:hidden;box-shadow:var(--schatten);transition:transform .2s,box-shadow .2s}
 .card.gerade,.card:focus-within{z-index:2;transform:none;box-shadow:0 14px 36px rgba(52,79,54,.17)}
 .card{width:100%;max-width:360px;justify-self:center}
@@ -136,7 +136,7 @@ main{padding:16px}
 dl>div{grid-template-columns:1fr}
 /* Handy: höchstens 6 Grad, sonst ragen die Karten über den Rand */
 .grid{gap:44px;padding:20px 5%}
-.card{--schief:rotate(calc(var(--dreh,0deg)*.4))}
+.card{--schief:rotate(calc(var(--dreh,0deg)*.75))}
 .bienen-knopf{margin-left:0}
 .months{gap:2px}
 }

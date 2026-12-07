@@ -2,10 +2,10 @@
 const $ = id => document.getElementById(id);
 const karten = [...document.querySelectorAll('.card')];
 
-// Karten leicht schief legen, bei jedem Besuch anders (1 bis 15 Grad, links oder rechts)
+// Karten leicht schief legen, bei jedem Besuch anders (1 bis 8 Grad, links oder rechts)
 karten.forEach(k => {
   const zufall = (a, b) => a + Math.random() * (b - a);
-  k.style.setProperty('--dreh', (Math.random() < 0.5 ? -1 : 1) * zufall(1, 15) + 'deg');
+  k.style.setProperty('--dreh', (Math.random() < 0.5 ? -1 : 1) * zufall(1, 8) + 'deg');
   k.style.setProperty('--x', zufall(-5, 5) + 'px');
   k.style.setProperty('--y', zufall(-8, 8) + 'px');
 });
