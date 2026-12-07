@@ -1,0 +1,23 @@
+:root{--y:#f6b81b;--d:#2b2118;--bg:#fffaf0;--c:#fff;--g:#6b5e4f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--d);line-height:1.55}
+a{color:#9a5b00}.top{background:var(--d);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.brand{color:var(--y);font-weight:800;font-size:1.3rem;text-decoration:none}.sub{opacity:.8}
+main{max-width:1100px;margin:0 auto;padding:20px}footer{text-align:center;color:var(--g);font-size:.9rem;padding:30px 20px}
+.intro h1{font-size:2rem;margin:.2em 0}.hint{color:var(--g);font-size:.9rem}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.filters input,.filters select{padding:10px;border:1px solid #d9cbb5;border-radius:8px;font-size:1rem;background:#fff}
+.filters input{flex:1 1 220px}#count{color:var(--g);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;gap:12px;background:var(--c);border-radius:12px;padding:14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px #0001;transition:transform .1s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 10px #0002}.card[hidden]{display:none}
+.card h3{margin:0;font-size:1.05rem}.wiss{margin:0;color:var(--g)}.meta{margin:4px 0;font-size:.9rem}
+.thumb,.hero{display:grid;place-items:center;border-radius:10px;flex:none}.thumb{width:56px;height:56px;font-size:28px}
+.hero{height:120px;font-size:60px;margin-bottom:10px}
+.f-Apidae{background:#ffe7a8}.f-Megachilidae{background:#d8ecff}.f-Andrenidae{background:#f3dcc4}.f-Halictidae{background:#dff3d4}.f-Colletidae{background:#eadcff}.f-Melittidae{background:#ffd9df}
+.st{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:99px;font-weight:600}
+.st.ok{background:#dff3d4}.st.unk{background:#eee}.st.warn{background:#ffe2b3}.st.pot{background:#fff59a}.st.ok2{background:#e6f7a8}.st.bad{background:#ffc9c9}
+.tag.spez{background:var(--y);font-size:.75rem;padding:1px 7px;border-radius:99px;margin-left:4px}
+.detail{background:var(--c);border-radius:14px;padding:22px;max-width:760px;margin:auto}.detail h1{margin:.1em 0}
+.fakt{background:#fff4d6;padding:10px 14px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:10px 6px;border-bottom:1px solid #eee}th{width:34%;color:var(--g);font-weight:600}
+.months{display:flex;gap:2px;margin-top:6px}.months span{flex:1;text-align:center;font-size:.7rem;background:#eee;border-radius:3px;padding:2px 0}.months .on{background:var(--y);font-weight:700}
+.note{background:#f4f0ea;border-left:4px solid var(--y);padding:10px 14px;font-size:.9rem;border-radius:4px}.back{margin:0 0 10px}
