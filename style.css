@@ -69,7 +69,7 @@ footer a{color:var(--creme)}
 
 /* Etiketten */
 .st,.tag.spez{display:inline-block;font-size:.875rem;line-height:1.4;padding:5px 14px;border-radius:99px;font-weight:600;margin:0}
-.st.ok{background:#dfead9}.st.ok2{background:#e9efc0}.st.pot{background:#fdeaa0}.st.warn{background:#fbd3a4}.st.bad{background:#f8c4b8}.st.unk{background:#e9e9e4}
+.st.trivial{background:#bfe0b8}.st.ok{background:#dfead9}.st.ok2{background:#e9efc0}.st.pot{background:#fdeaa0}.st.warn{background:#fbd3a4}.st.bad{background:#f8c4b8}.st.unk{background:#e9e9e4}
 .tag.spez{background:var(--gold);margin-left:4px}
 
 /* Detailseiten */

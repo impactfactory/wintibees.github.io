@@ -97,7 +97,7 @@ def startseite(l):
 <p class="meta">{gross(zeitraum(l, b['von'], b['bis']))} · {NIST[b['nist']][l]}</p><p class="st {b['status']}">{STATUS[b['status']][l]}</p></div></li>"""
     n = len(BIENEN)
     inhalt = f"""<section class="intro"><h1>{t['titel']}</h1>
-<p>{t['intro']}</p>
+<p>{t['intro'].format(n=n)}</p>
 <p>{t['gewusst']} ({link(l, GUARDIAN, t['link'] + '<span class="unsichtbar">: ' + t['link_ziel'] + '</span>', 'en')})</p></section>
 <form class="filters" role="search" aria-label="{t['filter']}">
 {wahl('biene', t['biene'], t['alle_bienen'], [(b['slug'], b['name'][l]) for b in bienen])}
@@ -113,6 +113,8 @@ def startseite(l):
 def pflanzenliste(l, slug):
     t = T[l]
     liste = [p for p in PFLANZEN if slug in p["bienen"].split(",")]
+    if not liste:
+        return ""
     liste.sort(key=lambda p: ohne_akzente(p[l] or p["lat"]))
     eintraege = ""
     for p in liste:
