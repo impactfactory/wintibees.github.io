@@ -73,6 +73,7 @@ def seite(l, pfad, titel, beschreibung, inhalt, skript=""):
 <a href="{heim}quellen.html">{t['q_titel']}</a></p></footer>
 <p id="neuer-tab" hidden>{t['neuer_tab']}</p>
 {skript.format(basis=basis)}<script src="{basis}biene.js" defer></script>
+<script src="{basis}knopf.js" defer></script>
 </body></html>
 """
     # Alle externen Links öffnen in einem neuen Tab, mit Hinweis für Screenreader
