@@ -55,9 +55,9 @@ footer a{color:var(--creme)}
 #count{color:var(--grau);font-weight:600;margin:0 0 16px}
 
 /* Karten */
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--karte);border-radius:var(--r);overflow:hidden;box-shadow:var(--schatten);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(52,79,54,.17)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 32px;padding:10px 0}
+.card{--schief:translate(var(--x,0),var(--y,0)) rotate(var(--dreh,0deg));transform:var(--schief);position:relative;display:flex;flex-direction:column;background:var(--karte);border-radius:var(--r);overflow:hidden;box-shadow:var(--schatten);transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 36px rgba(52,79,54,.17)}
 .card[hidden]{display:none}
 .card .text{padding:22px 24px 26px}
 .card h2{margin:0 0 4px;font-size:1.4rem}
@@ -132,10 +132,11 @@ main{padding:16px}
 .sprachen summary{padding:6px 14px;gap:8px}
 .filters{grid-template-columns:1fr}
 dl>div{grid-template-columns:1fr}
+.card{--schief:rotate(calc(var(--dreh,0deg)*.6))}
 .bienen-knopf{margin-left:0}
 .months{gap:2px}
 }
 /* Wenig Höhe (Handy quer, starke Vergrösserung): Kopf scrollt mit */
 @media(max-height:420px){.top{position:relative}html{scroll-padding-top:16px}.sprachen ul{max-height:none}}
 @media(forced-colors:active){.start::before{display:none}.months .on,.punkte .on{forced-color-adjust:none}.card,.st,.tag.spez{border:1px solid}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:var(--schief)}}
