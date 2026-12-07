@@ -15,6 +15,7 @@ from texte import BIENEN, FAMILIEN, MONATE, NIST, SPRACHEN, STATUS, T, ZEITRAUM
 WURZEL = Path(__file__).resolve().parent.parent
 ADRESSE = "https://impactfactory.github.io/wintibees.github.io/"  # für hreflang; bei neuer Adresse anpassen
 BEEFINDER = "https://www.bee-finder.ch/de/tool/location/47.523411/8.753199/prioselect"
+BIOTERRA = "https://www.bioterra.ch/gartenprofis/biogaertnereien?field_biogarden_category_target_id=1236&combine="
 GUARDIAN = "https://www.theguardian.com/environment/2025/may/21/plants-produce-more-nectar-when-they-hear-bees-buzzing-scientists-find"
 INFOFAUNA = "https://www.infofauna.ch/de/fauna-der-schweiz/suche"
 INFOFLORA = {"de": "de/flora", "fr": "fr/flore", "it": "it/flora"}
@@ -66,7 +67,8 @@ def seite(l, pfad, titel, beschreibung, inhalt, skript=""):
 <header class="top"><nav class="sprachen" aria-label="{t['sprachwahl']}"><details><summary><span class="unsichtbar">{t['sprache']}: </span>{SPRACHEN[l]}</summary><ul>{wahl}</ul></details></nav>
 <a class="brand" href="{heim}index.html"><span aria-hidden="true">🐝 </span>Winti Bee List</a><span class="sub">{t['untertitel']}</span>
 <button class="bienen-knopf" type="button" hidden data-aus="{t['biene_aus']}" data-an="{t['biene_an']}"></button></header>
-<main id="inhalt" tabindex="-1">{inhalt}</main>
+<main id="inhalt" tabindex="-1">{inhalt}
+<p class="kaufen">{link(l, escape(BIOTERRA), t['kaufen'])}</p></main>
 <footer><p>{t['fuss'].format(bf=bf)}
 <a href="{heim}quellen.html">{t['q_titel']}</a></p></footer>
 <p id="neuer-tab" hidden>{t['neuer_tab']}</p>
