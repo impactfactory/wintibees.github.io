@@ -121,7 +121,7 @@ a.pflanze strong::after{content:" ↗";content:" ↗"/"";font-style:normal;font-
 /* Bienen, die hinter den Karten hervorfliegen (Bewegung: biene.js) */
 .himmel{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 .flug-biene{position:fixed;left:-13px;top:-9px;width:26px;height:18px;--dunkel:#2b2118;--hell:#f6b81b}
-.flug-biene.blau{--dunkel:#12162a;--hell:#3f68d8}
+.flug-biene.blau{--dunkel:#0a0c16;--hell:#1a2760}
 .flug-biene.rot{--dunkel:#c62f1d;--hell:#fbcb2c}
 .flug-biene.grau{--dunkel:#6b6d69;--hell:#e9d27a}
 .flug-biene i{position:absolute;inset:2px 0 0;border-radius:55% 50% 50% 55%;background:radial-gradient(circle at 21px 6px,#fff 0 1.3px,transparent 1.6px),linear-gradient(90deg,var(--dunkel) 0 3px,var(--hell) 3px 7px,var(--dunkel) 7px 10px,var(--hell) 10px 14px,var(--dunkel) 14px 17px,var(--hell) 17px 19px,var(--dunkel) 19px);box-shadow:0 2px 4px rgba(0,0,0,.25)}
