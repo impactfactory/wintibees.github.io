@@ -2,13 +2,19 @@
 const $ = id => document.getElementById(id);
 const karten = [...document.querySelectorAll('.card')];
 
-// Karten leicht schief legen, bei jedem Besuch anders (Winkel 0.8 bis 2.8 Grad, links oder rechts)
+// Karten leicht schief legen, bei jedem Besuch anders (1 bis 15 Grad, links oder rechts)
 karten.forEach(k => {
   const zufall = (a, b) => a + Math.random() * (b - a);
-  k.style.setProperty('--dreh', (Math.random() < 0.5 ? -1 : 1) * zufall(0.8, 2.8) + 'deg');
+  k.style.setProperty('--dreh', (Math.random() < 0.5 ? -1 : 1) * zufall(1, 15) + 'deg');
   k.style.setProperty('--x', zufall(-5, 5) + 'px');
   k.style.setProperty('--y', zufall(-8, 8) + 'px');
 });
+
+// Die Karte unter der Maus liegt gerade, bis die Maus zur nächsten Karte oder aus der Liste geht.
+// (Nur mit :hover würde sie an den Ecken flackern, weil sie sich unter der Maus wegdreht.)
+const gerade = karte => karten.forEach(k => k.classList.toggle('gerade', k === karte));
+karten.forEach(k => k.addEventListener('pointerenter', () => gerade(k)));
+$('grid').addEventListener('pointerleave', () => gerade(null));
 
 function filtern() {
   const biene = $('biene').value, fam = $('fam').value, nist = $('nist').value, mon = +$('mon').value;
