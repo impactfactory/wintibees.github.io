@@ -5,6 +5,7 @@ Aufruf: python3 werkzeug/bauen.py   (braucht nur Python, keine Zusatzpakete)
 Deutsch liegt im Hauptordner, die anderen Sprachen in sq/ it/ pt/ es/ fr/ en/.
 """
 import csv
+import re
 import unicodedata
 from html import escape
 from pathlib import Path
@@ -68,9 +69,12 @@ def seite(l, pfad, titel, beschreibung, inhalt, skript=""):
 <main id="inhalt" tabindex="-1">{inhalt}</main>
 <footer><p>{t['fuss'].format(bf=bf)}
 <a href="{heim}quellen.html">{t['q_titel']}</a></p></footer>
+<p id="neuer-tab" hidden>{t['neuer_tab']}</p>
 {skript.format(basis=basis)}<script src="{basis}biene.js" defer></script>
 </body></html>
 """
+    # Alle externen Links öffnen in einem neuen Tab, mit Hinweis für Screenreader
+    html = re.sub(r'<a (?=[^>]*href="https?://)', '<a target="_blank" rel="noreferrer" aria-describedby="neuer-tab" ', html)
     ziel = WURZEL / ordner(l) / pfad
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(html, encoding="utf-8")
@@ -125,13 +129,12 @@ def pflanzenliste(l, slug):
             punkte = "".join('<b class="on"></b>' if a <= k <= b else "<b></b>" for k in range(1, 13))
             bluete = f' <span class="bluete">{t["blueht"].format(r=zeitraum(l, a, b))}<span class="punkte" aria-hidden="true">{punkte}</span></span>'
         fremd = f' hreflang="{ziel}"' if ziel != l else ""
-        eintraege += f'<li><a class="pflanze" href="{url}"{fremd} target="_blank" rel="noopener" aria-describedby="neuer-tab"><span class="pname">{name}</span>{bluete}</a></li>\n'
+        eintraege += f'<li><a class="pflanze" href="{url}"{fremd}><span class="pname">{name}</span>{bluete}</a></li>\n'
     quellen = {p["quelle"] for p in liste}
     wo = f" {t['oder']} ".join(n for q, n in (("naturadb", "NaturaDB"), ("infoflora", "Info Flora")) if q in quellen)
     eine = len(liste) == 1
     return f"""<section class="pflanzen"><h2>{t['pflanzen1' if eine else 'pflanzen']}</h2>
 <p>{'' if eine else t['sortiert'].format(n=len(liste)) + ' '}{t['klick'].format(wo=wo)}</p>
-<p id="neuer-tab" hidden>{t['neuer_tab']}</p>
 <ul role="list">
 {eintraege}</ul></section>"""
 
