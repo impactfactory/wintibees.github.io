@@ -96,13 +96,14 @@ def startseite(l):
 <div class="text"><h2><a href="arten/{b['slug']}.html">{b['name'][l]}</a></h2><p class="wiss">{latein(b['lat'])}</p>
 <p class="meta">{gross(zeitraum(l, b['von'], b['bis']))} · {NIST[b['nist']][l]}</p><p class="st {b['status']}">{STATUS[b['status']][l]}</p></div></li>"""
     n = len(BIENEN)
+    vorhanden = {b["fam"] for b in BIENEN} | {b["nist"] for b in BIENEN}  # Filter zeigen nur, was es gibt
     inhalt = f"""<section class="intro"><h1>{t['titel']}</h1>
 <p>{t['intro'].format(n=n)}</p>
 <p>{t['gewusst']} ({link(l, GUARDIAN, t['link'] + '<span class="unsichtbar">: ' + t['link_ziel'] + '</span>', 'en')})</p></section>
 <form class="filters" role="search" aria-label="{t['filter']}">
 {wahl('biene', t['biene'], t['alle_bienen'], [(b['slug'], b['name'][l]) for b in bienen])}
-{wahl('fam', t['familie'], t['alle_familien'], [(f, familie(f)) for f in FAMILIEN])}
-{wahl('nist', t['nistweise'], t['alle_nistweisen'], [(k, gross(v[l])) for k, v in NIST.items()])}
+{wahl('fam', t['familie'], t['alle_familien'], [(f, familie(f)) for f in FAMILIEN if f in vorhanden])}
+{wahl('nist', t['nistweise'], t['alle_nistweisen'], [(k, gross(v[l])) for k, v in NIST.items() if k in vorhanden])}
 {wahl('mon', t['flugmonat'], t['alle_monate'], [(i, gross(m)) for i, m in enumerate(MONATE[l].split(), 1)])}
 </form><p id="count" role="status" data-text="{t['anzahl']}">{t['anzahl'].format(c=n, n=n)}</p>
 <ul class="grid" id="grid" role="list">{karten}
