@@ -65,15 +65,13 @@ def seite(l, pfad, titel, beschreibung, inhalt, skript=""):
 <link rel="stylesheet" href="{basis}style.css"></head><body{' class="start"' if pfad == "index.html" else ""}>
 <a class="sprung" href="#inhalt">{t['zum_inhalt']}</a>
 <header class="top"><nav class="sprachen" aria-label="{t['sprachwahl']}"><details><summary><span class="unsichtbar">{t['sprache']}: </span>{SPRACHEN[l]}</summary><ul>{wahl}</ul></details></nav>
-<a class="brand" href="{heim}index.html"><span aria-hidden="true">🐝 </span>Winti Bee List</a><span class="sub">{t['untertitel']}</span>
-<button class="bienen-knopf" type="button" hidden data-aus="{t['biene_aus']}" data-an="{t['biene_an']}"></button></header>
+<a class="brand" href="{heim}index.html"><span aria-hidden="true">🐝 </span>Winti Bee List</a><span class="sub">{t['untertitel']}</span></header>
 <main id="inhalt" tabindex="-1">{inhalt}
 <p class="kaufen">{link(l, escape(BIOTERRA), t['kaufen'])}</p></main>
 <footer><p>{t['fuss'].format(bf=bf)}
 <a href="{heim}quellen.html">{t['q_titel']}</a></p></footer>
 <p id="neuer-tab" hidden>{t['neuer_tab']}</p>
-{skript.format(basis=basis)}<script src="{basis}biene.js" defer></script>
-<script src="{basis}knopf.js" defer></script>
+{skript.format(basis=basis)}<script src="{basis}knopf.js" defer></script>
 </body></html>
 """
     # Alle externen Links öffnen in einem neuen Tab, mit Hinweis für Screenreader
@@ -111,7 +109,7 @@ def startseite(l):
 </form><p id="count" role="status" data-text="{t['anzahl']}">{t['anzahl'].format(c=n, n=n)}</p>
 <ul class="grid" id="grid" role="list">{karten}
 </ul>"""
-    seite(l, "index.html", f"Winti Bee List – {t['untertitel']}", t["beschreibung"], inhalt, '<script src="{basis}app.js"></script>\n')
+    seite(l, "index.html", f"Winti Bee List – {t['untertitel']}", t["beschreibung"], inhalt, '<script src="{basis}biene.js"></script>\n<script src="{basis}app.js"></script>\n')
 
 
 def pflanzenliste(l, slug):

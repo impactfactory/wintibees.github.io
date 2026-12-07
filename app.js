@@ -13,7 +13,11 @@ karten.forEach(k => {
 // Die Karte unter der Maus liegt gerade, bis die Maus zur nächsten Karte oder aus der Liste geht.
 // (Nur mit :hover würde sie an den Ecken flackern, weil sie sich unter der Maus wegdreht.)
 const gerade = karte => karten.forEach(k => k.classList.toggle('gerade', k === karte));
-karten.forEach(k => k.addEventListener('pointerenter', () => gerade(k)));
+karten.forEach(k => k.addEventListener('pointerenter', e => {
+  const dreht = !k.classList.contains('gerade');
+  gerade(k);
+  if (dreht && e.pointerType === 'mouse') bienenflug(k); // biene.js
+}));
 $('grid').addEventListener('pointerleave', () => gerade(null));
 
 function filtern() {
