@@ -38,6 +38,9 @@ footer p{max-width:760px;margin:0 auto}
 footer a{color:var(--creme)}
 
 /* Startseite */
+/* Hintergrundbild (Unsplash): 70 % transparent = 30 % deckend */
+.start::before{content:"";position:fixed;inset:0;z-index:-1;background:url(bilder/hintergrund-wiese.jpg) center/cover;opacity:.3;pointer-events:none}
+.start #count{color:var(--text)}
 .intro{background:var(--creme);border-radius:var(--r);padding:clamp(28px,6vw,72px)}
 .intro h1{font-size:clamp(2.25rem,6.5vw,4.25rem);font-weight:800;color:var(--gruen);margin:0 0 .4em}
 .intro p{font-size:clamp(1.0625rem,1.7vw,1.25rem);max-width:46em;margin:0}
@@ -122,5 +125,5 @@ dl>div{grid-template-columns:1fr}
 .bienen-knopf{margin-left:0}
 .months{gap:2px}
 }
-@media(forced-colors:active){.months .on,.punkte .on{forced-color-adjust:none}.card,.st,.tag.spez{border:1px solid}}
+@media(forced-colors:active){.start::before{display:none}.months .on,.punkte .on{forced-color-adjust:none}.card,.st,.tag.spez{border:1px solid}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

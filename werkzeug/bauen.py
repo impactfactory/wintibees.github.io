@@ -61,7 +61,7 @@ def seite(l, pfad, titel, beschreibung, inhalt, skript=""):
 <script src="{basis}sprache.js" data-basis="{basis}" data-pfad="{pfad}"></script>
 {alternativen}
 <link rel="alternate" hreflang="x-default" href="{ADRESSE}{pfad}">
-<link rel="stylesheet" href="{basis}style.css"></head><body>
+<link rel="stylesheet" href="{basis}style.css"></head><body{' class="start"' if pfad == "index.html" else ""}>
 <a class="sprung" href="#inhalt">{t['zum_inhalt']}</a>
 <header class="top"><nav class="sprachen" aria-label="{t['sprachwahl']}"><details><summary><span class="unsichtbar">{t['sprache']}: </span>{SPRACHEN[l]}</summary><ul>{wahl}</ul></details></nav>
 <a class="brand" href="{heim}index.html"><span aria-hidden="true">🐝 </span>Winti Bee List</a><span class="sub">{t['untertitel']}</span>
@@ -183,7 +183,8 @@ def quellenseite(l):
 <li>{link(l, 'https://www.naturadb.de/', 'NaturaDB')} – {t['q_ndb']}</li>
 <li>{link(l, f'https://www.infoflora.ch/{ziel}/', 'Info Flora', ziel)} – {t['q_iflora']}</li>
 <li>{link(l, BEEFINDER, 'bee-finder.ch')} – {t['q_bf']}</li>
-<li>{link(l, f'https://{l}.wikipedia.org/', 'Wikipedia', l)} – {t['q_wp'].format(thy=latein('Thyreus orbatus'))}</li></ul>
+<li>{link(l, f'https://{l}.wikipedia.org/', 'Wikipedia', l)} – {t['q_wp'].format(thy=latein('Thyreus orbatus'))}</li>
+<li>{link(l, 'https://unsplash.com/', 'Unsplash', 'en')} – {t['q_us']}</li></ul>
 <h2>{t['q_wichtig']}</h2><ul>
 {''.join(f'<li>{p}</li>' for p in t['q_punkte'])}</ul></article>"""
     seite(l, "quellen.html", f"{t['q_titel']} – Winti Bee List", t["q_woher"], inhalt)
