@@ -193,7 +193,6 @@ FAMILIEN = {
     "Andrenidae": dict(de="Sandbienen", sq="Bletët e rërës", it="Andrenidi", pt="Andrenídeos", es="Andrénidos", fr="Andrénidés", en="Mining bees"),
     "Halictidae": dict(de="Furchenbienen", sq="Bletët halictide", it="Alittidi", pt="Halictídeos", es="Halíctidos", fr="Halictidés", en="Sweat bees"),
     "Colletidae": dict(de="Seiden- und Maskenbienen", sq="Bletët e mëndafshta dhe me maskë", it="Colletidi", pt="Coletídeos", es="Colétidos", fr="Collétidés", en="Plasterer and masked bees"),
-    "Melittidae": dict(de="Sägehornbienen", sq="Bletët melitide", it="Melittidi", pt="Melitídeos", es="Melítidos", fr="Mélittidés", en="Melittid bees"),
 }
 NIST = {
     "Boden": dict(de="im Boden", sq="në tokë", it="nel terreno", pt="no solo", es="en el suelo", fr="dans le sol", en="in the ground"),
