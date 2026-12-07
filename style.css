@@ -1,15 +1,35 @@
 /* Schrift: Montserrat, SIL Open Font License (siehe schrift/OFL.txt) */
 @font-face{font-family:Montserrat;src:url(schrift/montserrat-latin.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 
-:root{--gruen:#344f36;--gold:#d69f0f;--creme:#fef4c9;--bg:#f6f6f2;--karte:#fff;--text:#1d211c;--grau:#565c53;--linie:#e4e3da;--r:28px;--schatten:0 6px 24px rgba(52,79,54,.09)}
+:root{--gruen:#344f36;--gold:#d69f0f;--creme:#fef4c9;--bg:#f6f6f2;--karte:#fff;--text:#1d211c;--grau:#565c53;--linie:#e4e3da;--rand:#7a8176;--r:28px;--schatten:0 6px 24px rgba(52,79,54,.09)}
 *{box-sizing:border-box}
 body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.65;background:var(--bg);color:var(--text)}
 h1,h2,h3{line-height:1.15;font-weight:700;letter-spacing:-.015em;overflow-wrap:break-word;hyphens:auto}
 a{color:var(--gruen);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid var(--gruen);outline-offset:3px}
+footer :focus-visible{outline-color:var(--creme)}
+main:focus{outline:none}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprung{position:absolute;left:16px;top:-100px;z-index:60;background:var(--gruen);color:#fff;font-weight:600;padding:12px 24px;border-radius:99px}
+.sprung:focus{top:12px;outline-color:var(--gold)}
 
 /* Kopf und Fuss */
-.top{background:var(--karte);padding:20px 28px;display:flex;gap:4px 18px;align-items:baseline;flex-wrap:wrap}
+.top{background:var(--karte);padding:20px 28px;display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
+.sprachen{position:relative}
+.sprachen summary,.bienen-knopf{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:2px solid var(--rand);border-radius:99px;background:var(--karte);color:var(--text);font:inherit;font-size:.95rem;font-weight:600;line-height:1.3;cursor:pointer}
+.sprachen summary{list-style:none;gap:10px}
+.sprachen summary::-webkit-details-marker{display:none}
+.sprachen summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid var(--gruen);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sprachen [open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.sprachen summary:hover,.bienen-knopf:hover{border-color:var(--gruen)}
+.sprachen ul{position:absolute;left:0;top:calc(100% + 8px);z-index:40;min-width:190px;margin:0;padding:8px;list-style:none;background:var(--karte);border:2px solid var(--rand);border-radius:20px;box-shadow:0 14px 36px rgba(52,79,54,.2)}
+.sprachen li a{display:block;padding:9px 16px;border-radius:12px;color:var(--text);font-weight:500;text-decoration:none}
+.sprachen li a:hover{background:var(--creme)}
+.sprachen li a:focus-visible{outline-offset:-3px}
+.sprachen [aria-current]{background:var(--creme);font-weight:700}
+.sprachen [aria-current]::after{content:" ✓";content:" ✓"/""}
+.bienen-knopf{margin-left:auto}
+.bienen-knopf[hidden]{display:none}
 .brand{color:var(--gruen);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
 .sub{color:var(--grau);font-weight:500}
 main{max-width:1200px;margin:0 auto;padding:28px 24px}
@@ -21,20 +41,26 @@ footer a{color:var(--creme)}
 .intro{background:var(--creme);border-radius:var(--r);padding:clamp(28px,6vw,72px)}
 .intro h1{font-size:clamp(2.25rem,6.5vw,4.25rem);font-weight:800;color:var(--gruen);margin:0 0 .4em}
 .intro p{font-size:clamp(1.0625rem,1.7vw,1.25rem);max-width:46em;margin:0}
-.intro .hint{color:var(--grau);font-size:1rem;margin-top:1em}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:28px 0 20px}
-.filters input,.filters select{width:100%;min-width:0;height:54px;padding:0 22px;border:2px solid var(--linie);border-radius:99px;font:inherit;font-size:1rem;font-weight:500;color:var(--text);background-color:var(--karte)}
+.intro p+p{margin-top:1em}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 12px;margin:28px 0 20px}
+.filters label{display:block;font-weight:600;margin:0 0 6px 4px}
+.filters select{width:100%;min-width:0;height:54px;padding:0 22px;border:2px solid var(--rand);border-radius:99px;font:inherit;font-size:1rem;font-weight:500;color:var(--text);background-color:var(--karte)}
 .filters select{appearance:none;-webkit-appearance:none;padding-right:46px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23344f36' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center}
-.filters input:hover,.filters select:hover{border-color:var(--gruen)}
+.filters select:hover{border-color:var(--gruen)}
 #count{color:var(--grau);font-weight:600;margin:0 0 16px}
 
 /* Karten */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
-.card{display:flex;flex-direction:column;background:var(--karte);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--schatten);transition:transform .2s,box-shadow .2s}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--karte);border-radius:var(--r);overflow:hidden;box-shadow:var(--schatten);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(52,79,54,.17)}
 .card[hidden]{display:none}
-.card>div:last-child{padding:22px 24px 26px}
-.card h3{margin:0 0 4px;font-size:1.4rem}
+.card .text{padding:22px 24px 26px}
+.card h2{margin:0 0 4px;font-size:1.4rem}
+.card h2 a{color:inherit;text-decoration:none}
+.card:hover h2 a{text-decoration:underline}
+.card h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.card h2 a:focus-visible{outline:none}
+.card h2 a:focus-visible::after{outline:4px solid var(--gruen);outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 .wiss{margin:0;color:var(--grau)}
 .meta{margin:10px 0 14px;font-size:1rem}
 .thumb{display:grid;place-items:center;aspect-ratio:4/3;font-size:80px;overflow:hidden}
@@ -42,7 +68,7 @@ footer a{color:var(--creme)}
 .f-Apidae{background:#fbe6a2}.f-Megachilidae{background:#dfe8d8}.f-Andrenidae{background:#f1dfc6}.f-Halictidae{background:#e3eccb}.f-Colletidae{background:#ece6d6}.f-Melittidae{background:#f6dccb}
 
 /* Etiketten */
-.st,.tag.spez{display:inline-block;font-size:.875rem;line-height:1.4;padding:5px 14px;border-radius:99px;font-weight:600}
+.st,.tag.spez{display:inline-block;font-size:.875rem;line-height:1.4;padding:5px 14px;border-radius:99px;font-weight:600;margin:0}
 .st.ok{background:#dfead9}.st.ok2{background:#e9efc0}.st.pot{background:#fdeaa0}.st.warn{background:#fbd3a4}.st.bad{background:#f8c4b8}.st.unk{background:#e9e9e4}
 .tag.spez{background:var(--gold);margin-left:4px}
 
@@ -59,10 +85,11 @@ footer a{color:var(--creme)}
 .foto img{width:100%;height:auto;display:block;border-radius:20px}
 .foto figcaption{font-size:.85rem;color:var(--grau);margin-top:8px}
 .fakt{background:var(--creme);padding:20px 24px;border-radius:20px;font-size:1.125rem;font-weight:500;margin:24px 0}
-table{width:100%;border-collapse:collapse;margin:16px 0 24px}
-th,td{text-align:left;vertical-align:top;padding:16px 8px 16px 0;border-bottom:1px solid var(--linie)}
-th{width:32%;color:var(--gruen);font-weight:700}
-td small{color:var(--grau)}
+dl{margin:16px 0 24px}
+dl>div{display:grid;grid-template-columns:32% 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--linie)}
+dt{color:var(--gruen);font-weight:700}
+dd{margin:0;min-width:0}
+dd small{color:var(--grau);font-size:.875rem}
 .months{display:flex;gap:4px;margin-top:10px}
 .months span{flex:1;text-align:center;font-size:.8rem;font-weight:600;color:var(--grau);background:#efeee7;border-radius:8px;padding:5px 0}
 .months .on{background:var(--gold);color:var(--text);font-weight:700}
@@ -74,20 +101,28 @@ td small{color:var(--grau)}
 .pflanze{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%;background:var(--bg);border:2px solid transparent;border-radius:20px;padding:12px 20px;color:inherit;text-decoration:none;line-height:1.4;transition:border-color .2s}
 a.pflanze:hover{border-color:var(--gruen)}
 .pname strong{display:block;color:var(--gruen)}
-a.pflanze strong::after{content:" ↗";font-weight:500}
-.pname i{color:var(--grau);font-size:.95rem}
+a.pflanze strong::after{content:" ↗";content:" ↗"/"";font-style:normal;font-weight:500}
+.pname>i{color:var(--grau);font-size:.95rem}
 .bluete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;font-size:.85rem;color:var(--grau)}
 .punkte{display:flex;gap:3px}
 .punkte b{width:9px;height:9px;border-radius:50%;border:1.5px solid #a9aca2}
 .punkte .on{background:var(--gold);border-color:var(--gold)}
 
+/* Biene am Cursor (Bewegung: biene.js) */
+.cursor-biene{position:fixed;left:-13px;top:-9px;z-index:50;width:26px;height:18px;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}
+.cursor-biene.da{opacity:1}
+.cursor-biene i{position:absolute;inset:2px 0 0;border-radius:55% 50% 50% 55%;background:radial-gradient(circle at 21px 6px,#fff 0 1.3px,transparent 1.6px),linear-gradient(90deg,#2b2118 0 3px,#f6b81b 3px 7px,#2b2118 7px 10px,#f6b81b 10px 14px,#2b2118 14px 17px,#f6b81b 17px 19px,#2b2118 19px);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.cursor-biene::before,.cursor-biene::after{content:"";position:absolute;left:6px;top:-8px;width:9px;height:14px;border-radius:50% 50% 45% 45%;background:rgba(225,238,245,.85);border:1px solid rgba(52,79,54,.45);transform-origin:50% 100%;animation:fluegel .12s linear infinite alternate}
+.cursor-biene::after{left:10px;animation-delay:-.06s}
+@keyframes fluegel{from{transform:rotate(-38deg)}to{transform:rotate(12deg) scaleY(.75)}}
+
 @media(max-width:600px){
 main{padding:16px}
 .top{padding:16px 20px}
 .filters{grid-template-columns:1fr}
-th,td{display:block;width:auto;padding:0}
-th{padding-top:16px;border:0}
-td{padding:4px 0 16px}
+dl>div{grid-template-columns:1fr}
+.bienen-knopf{margin-left:0}
 .months{gap:2px}
 }
+@media(forced-colors:active){.months .on,.punkte .on{forced-color-adjust:none}.card,.st,.tag.spez{border:1px solid}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

@@ -1,32 +1,57 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winti Bee List – Wildbienen in Winterthur</title><meta name="description" content="Alle Wildbienen in Winterthur einfach erklärt.">
+<script src="sprache.js" data-basis="" data-pfad="index.html"></script>
+<link rel="alternate" hreflang="de" href="https://impactfactory.github.io/wintibees.github.io/index.html">
+<link rel="alternate" hreflang="sq" href="https://impactfactory.github.io/wintibees.github.io/sq/index.html">
+<link rel="alternate" hreflang="it" href="https://impactfactory.github.io/wintibees.github.io/it/index.html">
+<link rel="alternate" hreflang="pt" href="https://impactfactory.github.io/wintibees.github.io/pt/index.html">
+<link rel="alternate" hreflang="es" href="https://impactfactory.github.io/wintibees.github.io/es/index.html">
+<link rel="alternate" hreflang="fr" href="https://impactfactory.github.io/wintibees.github.io/fr/index.html">
+<link rel="alternate" hreflang="en" href="https://impactfactory.github.io/wintibees.github.io/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://impactfactory.github.io/wintibees.github.io/index.html">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="brand" href="index.html">🐝 Winti Bee List</a><span class="sub">Wildbienen in Winterthur</span></header>
-<main><section class="intro"><h1>Wildbienen in Winterthur</h1>
-<p>In der Schweiz leben über 600 Wildbienenarten. Viele davon summen auch in Winterthur: in Gärten, auf Wiesen, an Waldrändern und auf Balkonen. Hier lernst du die bisher erfassten Arten kennen. Klicke auf eine Biene, um mehr zu erfahren.</p>
-<p class="hint">Die Liste wird laufend ergänzt.</p></section>
-<section class="filters">
-<input id="q" type="search" placeholder="Biene suchen …" aria-label="Suche">
-<select id="fam" aria-label="Familie"><option value="">Alle Familien</option><option value="Apidae">Echte Bienen (Apidae)</option><option value="Megachilidae">Bauchsammlerbienen (Megachilidae)</option><option value="Andrenidae">Sandbienen (Andrenidae)</option><option value="Halictidae">Furchenbienen (Halictidae)</option><option value="Colletidae">Seiden- und Maskenbienen (Colletidae)</option><option value="Melittidae">Sägehornbienen (Melittidae)</option></select>
-<select id="nist" aria-label="Nistweise"><option value="">Alle Nistweisen</option><option value="Boden">im Boden</option><option value="Hohlraum">in Hohlräumen</option><option value="Holz">in totem Holz</option><option value="Stängel">in Pflanzenstängeln</option><option value="Hummelnest">Hummelvolk</option><option value="Kuckuck">Kuckucksbiene (kein eigenes Nest)</option></select>
-<select id="mon" aria-label="Monat"><option value="">Fliegt im Monat …</option><option value="1">Jan</option><option value="2">Feb</option><option value="3">Mär</option><option value="4">Apr</option><option value="5">Mai</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Okt</option><option value="11">Nov</option><option value="12">Dez</option></select>
-</section><p id="count"></p>
-<section class="grid" id="grid"><a class="card" href="arten/blauschwarze-holzbiene.html" data-name="blauschwarze holzbiene xylocopa violacea" data-fam="Apidae" data-nist="Holz" data-von="3" data-bis="10">
-<div class="thumb f-Apidae"><img src="bilder/blauschwarze-holzbiene.jpg" alt="" loading="lazy"></div><div><h3>Blauschwarze Holzbiene</h3><p class="wiss"><i>Xylocopa violacea</i></p>
-<p class="meta">Mär bis Okt · in totem Holz</p><span class="st ok">Mässig anspruchsvoll</span></div></a><a class="card" href="arten/efeu-seidenbiene.html" data-name="efeu-seidenbiene colletes hederae" data-fam="Colletidae" data-nist="Boden" data-von="8" data-bis="10">
-<div class="thumb f-Colletidae"><img src="bilder/efeu-seidenbiene.jpg" alt="" loading="lazy"></div><div><h3>Efeu-Seidenbiene</h3><p class="wiss"><i>Colletes hederae</i></p>
-<p class="meta">Aug bis Okt · im Boden</p><span class="st ok">Mässig anspruchsvoll</span></div></a><a class="card" href="arten/natternkopf-mauerbiene.html" data-name="natternkopf-mauerbiene hoplitis adunca" data-fam="Megachilidae" data-nist="Hohlraum" data-von="5" data-bis="8">
-<div class="thumb f-Megachilidae"><img src="bilder/natternkopf-mauerbiene.jpg" alt="" loading="lazy"></div><div><h3>Natternkopf-Mauerbiene</h3><p class="wiss"><i>Hoplitis adunca</i></p>
-<p class="meta">Mai bis Aug · in Hohlräumen</p><span class="st ok">Mässig anspruchsvoll</span></div></a><a class="card" href="arten/schwarzgesichtige-fleckenbiene.html" data-name="schwarzgesichtige fleckenbiene thyreus orbatus" data-fam="Apidae" data-nist="Kuckuck" data-von="5" data-bis="9">
-<div class="thumb f-Apidae"><img src="bilder/schwarzgesichtige-fleckenbiene.jpg" alt="" loading="lazy"></div><div><h3>Schwarzgesichtige Fleckenbiene</h3><p class="wiss"><i>Thyreus orbatus</i></p>
-<p class="meta">Mai bis Sep · Kuckucksbiene (kein eigenes Nest)</p><span class="st warn">Verletzlich</span></div></a><a class="card" href="arten/vierfleck-pelzbiene.html" data-name="vierfleck-pelzbiene anthophora quadrimaculata" data-fam="Apidae" data-nist="Boden" data-von="5" data-bis="8">
-<div class="thumb f-Apidae"><img src="bilder/vierfleck-pelzbiene.jpg" alt="" loading="lazy"></div><div><h3>Vierfleck-Pelzbiene</h3><p class="wiss"><i>Anthophora quadrimaculata</i></p>
-<p class="meta">Mai bis Aug · im Boden</p><span class="st pot">Potenziell gefährdet</span></div></a><a class="card" href="arten/vierzaehnige-kegelbiene.html" data-name="vierzähnige kegelbiene coelioxys conicus" data-fam="Megachilidae" data-nist="Kuckuck" data-von="5" data-bis="9">
-<div class="thumb f-Megachilidae"><img src="bilder/vierzaehnige-kegelbiene.jpg" alt="" loading="lazy"></div><div><h3>Vierzähnige Kegelbiene</h3><p class="wiss"><i>Coelioxys conicus</i></p>
-<p class="meta">Mai bis Sep · Kuckucksbiene (kein eigenes Nest)</p><span class="st ok2">Anspruchsvoll</span></div></a></section>
-<script src="app.js"></script></main>
-<footer><p>Ein Projekt über die Wildbienen in Winterthur. Angaben ohne Gewähr.
-Diese Website wurde vollständig mit <a href="https://claude.ai">claude.ai</a> erzeugt. Die Liste der Bienen wurde auf <a href="https://www.bee-finder.ch/de/tool/location/47.523411/8.753199/prioselect">bee-finder.ch</a> recherchiert.
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="top"><nav class="sprachen" aria-label="Sprache wählen"><details><summary><span class="unsichtbar">Sprache: </span>Deutsch</summary><ul><li><a href="index.html" lang="de" hreflang="de" data-sprache="de" aria-current="true">Deutsch</a></li><li><a href="sq/index.html" lang="sq" hreflang="sq" data-sprache="sq">Shqip</a></li><li><a href="it/index.html" lang="it" hreflang="it" data-sprache="it">Italiano</a></li><li><a href="pt/index.html" lang="pt" hreflang="pt" data-sprache="pt">Português</a></li><li><a href="es/index.html" lang="es" hreflang="es" data-sprache="es">Español</a></li><li><a href="fr/index.html" lang="fr" hreflang="fr" data-sprache="fr">Français</a></li><li><a href="en/index.html" lang="en" hreflang="en" data-sprache="en">English</a></li></ul></details></nav>
+<a class="brand" href="index.html"><span aria-hidden="true">🐝 </span>Winti Bee List</a><span class="sub">Wildbienen in Winterthur</span>
+<button class="bienen-knopf" type="button" hidden data-aus="Fliegende Biene ausschalten" data-an="Fliegende Biene einschalten"></button></header>
+<main id="inhalt" tabindex="-1"><section class="intro"><h1>Welcher Biene welches Wildblumen-Buffet?</h1>
+<p>In der Schweiz leben über 600 Wildbienenarten, lokal sind es aber viel weniger. Hier die 6 wichtigsten lokalen Arten in Winterthur gemäss bee-finder.ch. Klicke auf eine Biene, um zu erfahren, mit welchen Pflanzen du welcher Biene ein schmackhaftes Buffet machen kannst:</p>
+<p>Schon gewusst: Manche Blumen erkennen Bienen an ihrem Summen und bilden dann mehr Nektar. (<a href="https://www.theguardian.com/environment/2025/may/21/plants-produce-more-nectar-when-they-hear-bees-buzzing-scientists-find" hreflang="en">Link<span class="unsichtbar">: Artikel im Guardian, auf Englisch</span></a>)</p></section>
+<form class="filters" role="search" aria-label="Bienen filtern">
+<div><label for="biene">Biene</label><select id="biene"><option value="">Alle Bienen</option><option value="blauschwarze-holzbiene">Blauschwarze Holzbiene</option><option value="efeu-seidenbiene">Efeu-Seidenbiene</option><option value="natternkopf-mauerbiene">Natternkopf-Mauerbiene</option><option value="schwarzgesichtige-fleckenbiene">Schwarzgesichtige Fleckenbiene</option><option value="vierfleck-pelzbiene">Vierfleck-Pelzbiene</option><option value="vierzaehnige-kegelbiene">Vierzähnige Kegelbiene</option></select></div>
+<div><label for="fam">Familie</label><select id="fam"><option value="">Alle Familien</option><option value="Apidae">Echte Bienen (Apidae)</option><option value="Megachilidae">Bauchsammlerbienen (Megachilidae)</option><option value="Andrenidae">Sandbienen (Andrenidae)</option><option value="Halictidae">Furchenbienen (Halictidae)</option><option value="Colletidae">Seiden- und Maskenbienen (Colletidae)</option><option value="Melittidae">Sägehornbienen (Melittidae)</option></select></div>
+<div><label for="nist">Nistweise</label><select id="nist"><option value="">Alle Nistweisen</option><option value="Boden">Im Boden</option><option value="Hohlraum">In Hohlräumen</option><option value="Holz">In totem Holz</option><option value="Stängel">In Pflanzenstängeln</option><option value="Hummelnest">Hummelvolk</option><option value="Kuckuck">Kuckucksbiene (kein eigenes Nest)</option></select></div>
+<div><label for="mon">Fliegt im Monat</label><select id="mon"><option value="">Alle Monate</option><option value="1">Januar</option><option value="2">Februar</option><option value="3">März</option><option value="4">April</option><option value="5">Mai</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">August</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option></select></div>
+</form><p id="count" role="status" data-text="{c} von {n} Arten">6 von 6 Arten</p>
+<ul class="grid" id="grid" role="list">
+<li class="card" data-biene="blauschwarze-holzbiene" data-fam="Apidae" data-nist="Holz" data-von="3" data-bis="10">
+<div class="thumb f-Apidae"><img src="bilder/blauschwarze-holzbiene.jpg" alt="" width="960" height="764" loading="lazy"></div>
+<div class="text"><h2><a href="arten/blauschwarze-holzbiene.html">Blauschwarze Holzbiene</a></h2><p class="wiss"><i lang="la">Xylocopa violacea</i></p>
+<p class="meta">März bis Oktober · in totem Holz</p><p class="st ok">Mässig anspruchsvoll</p></div></li>
+<li class="card" data-biene="efeu-seidenbiene" data-fam="Colletidae" data-nist="Boden" data-von="8" data-bis="10">
+<div class="thumb f-Colletidae"><img src="bilder/efeu-seidenbiene.jpg" alt="" width="960" height="686" loading="lazy"></div>
+<div class="text"><h2><a href="arten/efeu-seidenbiene.html">Efeu-Seidenbiene</a></h2><p class="wiss"><i lang="la">Colletes hederae</i></p>
+<p class="meta">August bis Oktober · im Boden</p><p class="st ok">Mässig anspruchsvoll</p></div></li>
+<li class="card" data-biene="natternkopf-mauerbiene" data-fam="Megachilidae" data-nist="Hohlraum" data-von="5" data-bis="8">
+<div class="thumb f-Megachilidae"><img src="bilder/natternkopf-mauerbiene.jpg" alt="" width="800" height="542" loading="lazy"></div>
+<div class="text"><h2><a href="arten/natternkopf-mauerbiene.html">Natternkopf-Mauerbiene</a></h2><p class="wiss"><i lang="la">Hoplitis adunca</i></p>
+<p class="meta">Mai bis August · in Hohlräumen</p><p class="st ok">Mässig anspruchsvoll</p></div></li>
+<li class="card" data-biene="schwarzgesichtige-fleckenbiene" data-fam="Apidae" data-nist="Kuckuck" data-von="5" data-bis="9">
+<div class="thumb f-Apidae"><img src="bilder/schwarzgesichtige-fleckenbiene.jpg" alt="" width="840" height="840" loading="lazy"></div>
+<div class="text"><h2><a href="arten/schwarzgesichtige-fleckenbiene.html">Schwarzgesichtige Fleckenbiene</a></h2><p class="wiss"><i lang="la">Thyreus orbatus</i></p>
+<p class="meta">Mai bis September · Kuckucksbiene (kein eigenes Nest)</p><p class="st warn">Verletzlich</p></div></li>
+<li class="card" data-biene="vierfleck-pelzbiene" data-fam="Apidae" data-nist="Boden" data-von="5" data-bis="8">
+<div class="thumb f-Apidae"><img src="bilder/vierfleck-pelzbiene.jpg" alt="" width="960" height="774" loading="lazy"></div>
+<div class="text"><h2><a href="arten/vierfleck-pelzbiene.html">Vierfleck-Pelzbiene</a></h2><p class="wiss"><i lang="la">Anthophora quadrimaculata</i></p>
+<p class="meta">Mai bis August · im Boden</p><p class="st pot">Potenziell gefährdet</p></div></li>
+<li class="card" data-biene="vierzaehnige-kegelbiene" data-fam="Megachilidae" data-nist="Kuckuck" data-von="5" data-bis="9">
+<div class="thumb f-Megachilidae"><img src="bilder/vierzaehnige-kegelbiene.jpg" alt="" width="960" height="641" loading="lazy"></div>
+<div class="text"><h2><a href="arten/vierzaehnige-kegelbiene.html">Vierzähnige Kegelbiene</a></h2><p class="wiss"><i lang="la">Coelioxys conicus</i></p>
+<p class="meta">Mai bis September · Kuckucksbiene (kein eigenes Nest)</p><p class="st ok2">Anspruchsvoll</p></div></li>
+</ul></main>
+<footer><p>Ein kleiner Test, wie man mit <a href="https://claude.ai">Claude.ai</a> Websites machen kann. Für die eigene Arbeit in deinem Naturgarten in Winterthur. Die Liste der Bienen wurde auf <a href="https://www.bee-finder.ch/de/tool/location/47.523411/8.753199/prioselect">bee-finder.ch</a> recherchiert. Angaben ohne Gewähr.
 <a href="quellen.html">Quellen und Hinweise</a></p></footer>
+<script src="app.js"></script>
+<script src="biene.js" defer></script>
 </body></html>
