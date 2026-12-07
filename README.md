@@ -1,4 +1,4 @@
-# Winti Bee Arena
+# Winti Bee List
 
 Statische Website über die Wildbienen in Winterthur.
 
