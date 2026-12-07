@@ -152,7 +152,7 @@ def detailseite(l, b):
         (t["flugzeit"], f'{gross(zeitraum(l, b["von"], b["bis"]))}<div class="months" aria-hidden="true">{monate}</div>'),
         (t["nistweise"], b["nest"][l]),
         (t["futter"], b["futter"][l] + spez),
-        (t["gefaehrdung"], f'<span class="st {b["status"]}">{STATUS[b["status"]][l]}</span><br><small>{t["einstufung"]}</small>'),
+        (t["gefaehrdung"], f'<span class="st {b["status"]}">{STATUS[b["status"]][l]}</span>'),
     ]
     quellen = f"<li>{link(l, INFOFAUNA, 'info fauna (CSCF) – ' + t['quelle_if'])} ({t['suche_nach'].format(x=latein(lat))})</li>"
     if b.get("naturadb"):
@@ -164,7 +164,6 @@ def detailseite(l, b):
 <p class="fakt"><span aria-hidden="true">💡 </span>{fakt}</p>
 <dl>{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in zeilen)}</dl>
 {pflanzenliste(l, b['slug'])}
-<p class="note">{t['notiz']}</p>
 <h2>{t['quellen']}</h2><ul>{quellen}</ul></article>"""
     seite(l, f"arten/{b['slug']}.html", f"{name} – Winti Bee List", f"{name} ({lat}): {t['steckbrief']}", inhalt)
 

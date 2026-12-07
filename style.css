@@ -89,11 +89,9 @@ dl{margin:16px 0 24px}
 dl>div{display:grid;grid-template-columns:32% 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--linie)}
 dt{color:var(--gruen);font-weight:700}
 dd{margin:0;min-width:0}
-dd small{color:var(--grau);font-size:.875rem}
 .months{display:flex;gap:4px;margin-top:10px}
 .months span{flex:1;text-align:center;font-size:.8rem;font-weight:600;color:var(--grau);background:#efeee7;border-radius:8px;padding:5px 0}
 .months .on{background:var(--gold);color:var(--text);font-weight:700}
-.note{background:var(--bg);padding:18px 24px;font-size:1rem;border-radius:20px}
 
 /* Futterpflanzen */
 .pflanzen{margin:0 0 32px}
